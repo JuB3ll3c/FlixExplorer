@@ -1,0 +1,71 @@
+.carousel-container {
+  position: relative;
+  width: 100%;
+  margin: 20px 0;
+}
+
+.carousel {
+  width: 90%;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  margin-left: 10px;
+  padding-left: 40px;
+  margin-right: 10px;
+  padding-right: 40px;
+
+  /* Cache la scrollbar */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE */
+}
+.carousel::-webkit-scrollbar {
+  display: none; /* Chrome/Safari */
+}
+
+/* Boutons */
+.nav-button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+
+  background-color: rgba(0, 0, 0, 0.55);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  font-size: 26px;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 15px;
+
+  transition: background-color 0.2s;
+}
+
+.nav-button:hover {
+  background-color: rgba(0, 0, 0, 0.8);
+}
+
+/* Position */
+.left {
+  left: -10px; /* ← PAS SUR LES VIGNETTES */
+}
+
+.right {
+  right: -10px; /* → PAS SUR LES VIGNETTES */
+}
+
+.title {
+  font-size: 25px;
+  font-weight: bold;
+  margin-left: 50px;
+  margin-bottom: 10px;
+
+  cursor: pointer;
+}

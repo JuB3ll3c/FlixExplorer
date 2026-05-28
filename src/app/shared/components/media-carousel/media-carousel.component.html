@@ -1,0 +1,21 @@
+<div class="carousel-container" (wheel)="onWheel($event)">
+  <a class="title">{{ platform() }}</a>
+
+  <button class="nav-button left" (click)="scrollLeft()">&#8249;</button>
+
+  <div class="carousel" #scrollContainer>
+    @for (media of data(); track $index) {
+      <app-media-card>
+        <div cardfront>
+          <h3>{{ media[title()] }}</h3>
+          <img [src]="media[thumbnail()]" />
+        </div>
+        <div cardback>
+          <h3>{{ media[title()] }}</h3>
+          <button (click)="this.onCLickDetails.emit(media)">Détails</button>
+        </div>
+      </app-media-card>
+    }
+  </div>
+  <button class="nav-button right" (click)="scrollRight()">&#8250;</button>
+</div>

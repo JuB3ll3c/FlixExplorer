@@ -1,0 +1,56 @@
+<mat-toolbar color="primary" class="main-header">
+  <div class="logo-wrapper">
+    <a href="/" class="logo-flix-link" aria-label="Retour à l'accueil Flix Explorer">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 100" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="neonStreamFinal" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" style="stop-color: #ff3a44" />
+            <stop offset="50%" style="stop-color: #a259ff" />
+            <stop offset="100%" style="stop-color: #00c2ff" />
+          </linearGradient>
+          <filter id="neonGlowFinal" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="3.5" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <g transform="translate(15, 10)">
+          <g filter="url(#neonGlowFinal)">
+            <path d="M5,10.3 C13.7,14.1,23.8,21.3,30.6,27.5 L53.9,43.6 L30.6,59.7 C23.8,65.9,13.7,73.1,5,76.9"
+              fill="none" stroke="url(#neonStreamFinal)" stroke-width="7" stroke-linecap="round" opacity="0.6" />
+            <path d="M15,28 L55,54 L15,80 Z" fill="url(#neonStreamFinal)" />
+          </g>
+          <g transform="translate(85, 62)">
+            <text font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="42"
+              fill="#ffffff" letter-spacing="1">
+              FLIX
+              <tspan font-weight="200" letter-spacing="5" opacity="0.9">EXPLORER</tspan>
+            </text>
+          </g>
+        </g>
+      </svg>
+    </a>
+  </div>
+
+  <div class="platforms-container">
+    @for (platform of platforms(); track platform.provider_id) {
+    <button mat-button (click)="goToPlatform(platform.provider_id)">
+      {{ platform.provider_name }}
+    </button>
+    }
+    <button mat-button (click)="goToTheatre()">
+      Cinéma
+    </button>
+  </div>
+
+  <div class="search-container">
+    <input type="text" 
+      class="search-input" 
+      placeholder="Rechercher un film, une série..."
+      #searchInput
+      [value]="service.query()" 
+      (input)="updateQuery($event)">
+  </div>
+</mat-toolbar>

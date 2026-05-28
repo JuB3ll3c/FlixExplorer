@@ -1,0 +1,17 @@
+<app-media-carousel
+  [platform]="'Trending movies of the week'"
+  [data]="tmdbService.mediaListMovieTrending() ?? []"
+  title="title"
+  thumbnail="poster_full_path"
+  (onCLickDetails)="navigateTodetails($event)"
+>
+</app-media-carousel>
+
+<app-media-carousel
+  [platform]="'Trending tv of the week'"
+  [data]="tmdbService.mediaListTvTrending() ?? []"
+  title="name"
+  thumbnail="poster_full_path"
+  (onCLickDetails)="navigateTodetails($event)"
+>
+</app-media-carousel>

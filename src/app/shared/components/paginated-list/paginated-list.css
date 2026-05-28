@@ -1,0 +1,7 @@
+.cards-container {
+  display: grid;
+  /* Crée des colonnes d'au moins 200px qui s'adaptent à l'écran */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px; /* Espace entre les cartes */
+  padding: 16px;
+}

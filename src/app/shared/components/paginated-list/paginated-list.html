@@ -1,0 +1,19 @@
+<div class="cards-container">
+  @for (data of datas(); track $index) {
+  <app-media-card>
+    <div cardfront>
+      <h3>{{ data[title()] }}</h3>
+      <img [src]="data[thumbnail()]" />
+    </div>
+    <div cardback>
+      <h3>{{ data[title()] }}</h3>
+      <button (click)="this.onCLickDetails.emit(data)">Détails</button>
+    </div>
+  </app-media-card>
+  }
+</div>
+<div class="loading-trigger" appInfiniteScroll (scrolled)="loadNextPage()">
+  @if(isLoading()){
+  <mat-spinner diameter="30"></mat-spinner>
+  }
+</div>

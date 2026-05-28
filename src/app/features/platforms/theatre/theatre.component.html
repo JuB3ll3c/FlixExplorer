@@ -1,0 +1,10 @@
+<div>
+    <app-paginated-list 
+    [datas]="movieList()", 
+    title="title" 
+    thumbnail="poster_full_path"
+    [isLoading] = "isLoading()"
+    (onCLickDetails)="navigateTodetails($event)"
+    (onLoadNextPage)="loadNextPage()">
+    </app-paginated-list>
+</div>
